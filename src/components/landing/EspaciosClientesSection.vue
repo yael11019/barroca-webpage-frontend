@@ -15,7 +15,7 @@ interface EspacioCliente {
   video_url: string | null
 }
 
-const DEFAULT_TITULO = 'Espacios de nuestros clientes'
+const DEFAULT_TITULO = 'Espacios Barroca'
 const DEFAULT_SUBTITULO = 'Así lucen los proyectos que nuestros clientes han creado con melaminas Barroca.'
 
 const items = ref<EspacioCliente[]>([])
