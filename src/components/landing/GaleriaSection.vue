@@ -17,7 +17,7 @@ interface GaleriaItem {
   thumbnail_url: string | null
 }
 
-const DEFAULT_TITULO = 'Conoce más de Barroca'
+const DEFAULT_TITULO = 'Aprende con Barroca'
 const DEFAULT_SUBTITULO = 'Procesos, tutoriales de aplicación y contenido de interés.'
 
 const items = ref<GaleriaItem[]>([])
