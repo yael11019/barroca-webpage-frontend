@@ -394,7 +394,7 @@ async function submitForm() {
     <div v-if="videosLoading || videos.length > 0" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div class="text-center mb-10">
         <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">En acción</p>
-        <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Aprende con Barroca</h3>
+        <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Mira cómo trabajamos</h3>
         <div class="w-16 h-1 bg-gold mx-auto"></div>
       </div>
 
