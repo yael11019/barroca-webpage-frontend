@@ -6,6 +6,9 @@ import type { ProductoCatalogo, ColorCatalogo } from '@/types/producto'
 import { imageUrl } from '@/utils/imageUrl'
 import api from '@/services/api'
 import ShowroomMaterialPicker from '@/components/landing/ShowroomMaterialPicker.vue'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 // ── Tipos ──────────────────────────────────────────────────────────────────
 interface Mensaje {
@@ -473,7 +476,7 @@ function probarOtroMaterial() {
     <!-- ── Encabezado ──────────────────────────────────────────────────── -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-28 pb-8 text-center">
       <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-3">Inteligencia artificial</p>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Barroca Bot</h2>
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_barroca_bot') }}</h2>
       <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
       <p class="text-gray-500 max-w-2xl mx-auto text-base">
         Resuelve tus dudas con nuestro asistente y visualiza cómo quedarían nuestros materiales en tu espacio.

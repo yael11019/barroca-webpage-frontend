@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 // TODO: Los textos de misión, visión, historia y quiénes somos los proporciona Ximena.
 
@@ -60,7 +63,7 @@ const certificaciones = [
     <section class="py-20 md:py-28 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Nosotros</h2>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_nosotros') }}</h2>
           <div class="w-16 h-1 bg-gold mx-auto"></div>
         </div>
 
@@ -74,7 +77,7 @@ const certificaciones = [
                   d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <h3 class="font-heading text-2xl font-bold text-verde mb-3">Misión</h3>
+            <h3 class="font-heading text-2xl font-bold text-verde mb-3">{{ configStore.titulo('titulo_nosotros_mision') }}</h3>
             <p class="text-verde/80 leading-relaxed">
               Ofrecer melaminas que combinan diseño contemporáneo, calidad superior y precios accesibles, permitiendo crear espacios modernos, funcionales y visualmente impactantes. Nos comprometemos a brindar un servicio confiable, ágil y cercano, facilitando a nuestros clientes materiales duraderos, tendencias actuales y soluciones que aporten valor real a cada proyecto.
             </p>
@@ -90,7 +93,7 @@ const certificaciones = [
                   d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
             </div>
-            <h3 class="font-heading text-2xl font-bold text-verde mb-3">Visión</h3>
+            <h3 class="font-heading text-2xl font-bold text-verde mb-3">{{ configStore.titulo('titulo_nosotros_vision') }}</h3>
             <p class="text-verde/80 leading-relaxed">
               Ser la marca líder en melaminas en México, reconocida por ofrecer diseños innovadores, acabados de alta calidad y soluciones estéticas que equilibran lo premium con lo accesible, convirtiéndonos en el aliado clave de arquitectos, diseñadores, carpinteros y desarrolladores.
             </p>
@@ -99,7 +102,7 @@ const certificaciones = [
 
         <!-- Historia de la Marca -->
         <div class="max-w-3xl mx-auto text-center">
-          <h3 class="font-heading text-2xl font-bold text-charcoal mb-3">Historia de la Marca</h3>
+          <h3 class="font-heading text-2xl font-bold text-charcoal mb-3">{{ configStore.titulo('titulo_nosotros_historia') }}</h3>
           <div class="w-12 h-1 bg-gold mx-auto mb-6"></div>
           <p class="text-gray-600 leading-relaxed text-lg">
             Barroca surge como respuesta a una necesidad no cubierta en el mercado: ofrecer melamina de alta calidad a precios accesibles. Nacida del espíritu emprendedor de una nueva generación, Barroca representa la unión entre tradición e innovación. Hoy, nos consolidamos como una marca que combina el conocimiento heredado con una visión fresca y actual, creando soluciones que transforman la forma de diseñar y construir.
@@ -112,7 +115,7 @@ const certificaciones = [
     <section class="py-20 md:py-28 bg-gray-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Nuestra Trayectoria</h3>
+          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_nosotros_trayectoria') }}</h3>
           <div class="w-12 h-1 bg-gold mx-auto"></div>
         </div>
 
@@ -179,7 +182,7 @@ const certificaciones = [
 
           <!-- Quiénes somos -->
           <div>
-            <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-3">Quiénes Somos</h3>
+            <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-3">{{ configStore.titulo('titulo_nosotros_quienes_somos') }}</h3>
             <div class="w-12 h-1 bg-gold mb-6"></div>
             <div class="space-y-4 text-gray-600 leading-relaxed">
               <p>
@@ -193,7 +196,7 @@ const certificaciones = [
 
           <!-- Certificaciones -->
           <div>
-            <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-3">Certificaciones</h3>
+            <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-3">{{ configStore.titulo('titulo_nosotros_certificaciones') }}</h3>
             <div class="w-12 h-1 bg-gold mb-6"></div>
             <!-- TODO: Agregar logos y nombres reales de certificaciones -->
             <div class="grid grid-cols-2 gap-4">

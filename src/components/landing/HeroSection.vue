@@ -320,7 +320,7 @@ function irACatalogo(filtro?: string) {
     <section class="py-20 md:py-28 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Melaminas</h2>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_inicio_melaminas') }}</h2>
           <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
           <p class="text-lg text-gray-600 max-w-2xl mx-auto">
             Explora nuestras melaminas con acabados de alta calidad. Da clic para ver todos los colores disponibles.
@@ -361,7 +361,7 @@ function irACatalogo(filtro?: string) {
     <section class="py-20 md:py-28 bg-gray-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Pisos</h2>
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_inicio_pisos') }}</h2>
           <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
           <p class="text-lg text-gray-600 max-w-2xl mx-auto">
             Desde pisos SPC hasta maderas naturales. Explora nuestro catálogo completo.
@@ -428,7 +428,7 @@ function irACatalogo(filtro?: string) {
           <!-- Razones -->
           <div>
             <h2 class="font-heading text-3xl md:text-4xl font-bold text-gold mb-3">
-              ¿Por qué elegir Barroca?
+              {{ configStore.titulo('titulo_inicio_por_que_elegir') }}
             </h2>
             <div class="w-16 h-1 bg-gold mb-8"></div>
 

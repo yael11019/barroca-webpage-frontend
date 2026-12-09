@@ -8,6 +8,9 @@ import { imageUrl } from '@/utils/imageUrl'
 import api from '@/services/api'
 import CatalogoDigitalButton from '@/components/landing/CatalogoDigitalButton.vue'
 import type { ImagenCatalogo } from '@/types/producto'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 // ── Leyendas de imágenes ──────────────────────────────────────────────────────
 const LEYENDAS: Record<string, string> = {
@@ -223,7 +226,7 @@ onMounted(() => {
 
       <!-- Encabezado -->
       <div class="text-center mb-12">
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Catálogo</h2>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_catalogo') }}</h2>
         <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
         <p class="text-lg text-gray-600 max-w-2xl mx-auto">
           Melaminas y pisos con diseño contemporáneo. Acabados de alta calidad y diseños inspirados en tendencias de Asia, Emiratos Árabes y Europa.
@@ -310,7 +313,7 @@ onMounted(() => {
 
         <!-- CTA WhatsApp general -->
         <div class="mt-16 bg-verde rounded-xl p-8 text-center shadow-md">
-          <h3 class="font-heading text-2xl font-bold text-gold mb-2">¿No encuentras lo que buscas?</h3>
+          <h3 class="font-heading text-2xl font-bold text-gold mb-2">{{ configStore.titulo('titulo_no_encuentras_producto') }}</h3>
           <p class="text-white/75 mb-6">Contáctanos por WhatsApp y te ayudamos a encontrar el producto ideal para tu proyecto.</p>
           <button
             @click="whatsappGeneral"

@@ -278,7 +278,7 @@ onMounted(() => {
         <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-3">Red de distribución</p>
           <h2 class="font-heading text-3xl md:text-5xl font-bold text-white mb-4 max-w-3xl mx-auto leading-tight">
-            Encuentra Barroca cerca de ti
+            {{ configStore.titulo('titulo_distribuidores') }}
           </h2>
           <p class="text-gray-300 text-lg max-w-2xl mx-auto">
             Selecciona un estado para ver los distribuidores autorizados en tu zona.
@@ -544,7 +544,7 @@ onMounted(() => {
     <!-- ══════════════════════════════════════════════════════════════════ -->
     <div class="bg-charcoal">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center">
-        <h3 class="font-heading text-2xl md:text-3xl font-bold text-gold mb-3">¿Quieres ser distribuidor?</h3>
+        <h3 class="font-heading text-2xl md:text-3xl font-bold text-gold mb-3">{{ configStore.titulo('titulo_distribuidores_unete') }}</h3>
         <p class="text-white/70 text-base md:text-lg mb-8 max-w-xl mx-auto">
           Únete a nuestra red de distribuidores y ofrece a tus clientes los mejores materiales del mercado. Cuéntanos de tu negocio y te damos toda la información.
         </p>

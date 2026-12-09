@@ -3,6 +3,9 @@ import { ref, computed, onMounted } from 'vue'
 import Mexico from '@svg-maps/mexico'
 import api from '@/services/api'
 import EspaciosClientesSection from './EspaciosClientesSection.vue'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 const SERVICIO_API_KEY: Record<string, 'corte' | 'enchapado' | 'afilado' | 'otro'> = {
   cortes:     'corte',
@@ -265,7 +268,7 @@ async function submitForm() {
     <!-- ── Encabezado ──────────────────────────────────────────────────── -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-28 pb-12 text-center">
       <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-3">Lo que hacemos</p>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Nuestros Servicios</h2>
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_servicios') }}</h2>
       <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
       <p class="text-gray-500 max-w-2xl mx-auto text-base leading-relaxed">
         Ofrecemos una línea completa de soluciones en materiales para construcción e interiores.
@@ -394,7 +397,7 @@ async function submitForm() {
     <div v-if="videosLoading || videos.length > 0" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div class="text-center mb-10">
         <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">En acción</p>
-        <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Mira cómo trabajamos</h3>
+        <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_servicios_videos') }}</h3>
         <div class="w-16 h-1 bg-gold mx-auto"></div>
       </div>
 
@@ -448,7 +451,7 @@ async function submitForm() {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center mb-10">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">Logística</p>
-          <h3 class="font-heading text-2xl md:text-3xl font-bold text-white mb-1">Tiempos de Entrega</h3>
+          <h3 class="font-heading text-2xl md:text-3xl font-bold text-white mb-1">{{ configStore.titulo('titulo_servicios_tiempos') }}</h3>
           <p class="text-gray-400 text-sm mt-2">
             Estimaciones en días hábiles a partir de la confirmación de pago.
             <!-- TODO: actualizar con tiempos reales de operaciones -->
@@ -493,7 +496,7 @@ async function submitForm() {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div class="text-center mb-10">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">Dónde llegamos</p>
-          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Zona de Cobertura</h3>
+          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_servicios_cobertura') }}</h3>
           <div class="w-16 h-1 bg-gold mx-auto mb-4"></div>
           <p class="text-gray-500 text-sm max-w-lg mx-auto">
             Actualmente contamos con cobertura directa en la zona centro del país.
@@ -570,7 +573,7 @@ async function submitForm() {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="text-center mb-8">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">En desarrollo</p>
-          <h3 class="font-heading text-xl md:text-2xl font-bold text-charcoal">+ Servicios que vienen</h3>
+          <h3 class="font-heading text-xl md:text-2xl font-bold text-charcoal">{{ configStore.titulo('titulo_servicios_proximos') }}</h3>
         </div>
         <div class="flex flex-wrap justify-center gap-4">
           <div

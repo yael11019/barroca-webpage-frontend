@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 // ── Tipos ──────────────────────────────────────────────────────────────────
 type TipoProyecto = 'todos' | 'residencial' | 'comercial' | 'oficinas' | 'exterior'
@@ -298,7 +301,7 @@ const tipoBadgeColor: Record<Exclude<TipoProyecto, 'todos'>, string> = {
     <!-- ── Encabezado ──────────────────────────────────────────────────── -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-28 pb-10 text-center">
       <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-3">Portafolio</p>
-      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Proyectos & Comunidad</h2>
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_proyectos') }}</h2>
       <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
       <p class="text-gray-500 max-w-2xl mx-auto">
         Cada proyecto es una historia de transformación. Descubre cómo nuestros materiales han dado vida
@@ -471,7 +474,7 @@ const tipoBadgeColor: Record<Exclude<TipoProyecto, 'todos'>, string> = {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div class="text-center mb-12">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">Lo que dicen</p>
-          <h3 class="font-heading text-2xl md:text-3xl font-bold text-white">Comentarios de Clientes</h3>
+          <h3 class="font-heading text-2xl md:text-3xl font-bold text-white">{{ configStore.titulo('titulo_proyectos_comentarios') }}</h3>
         </div>
 
         <div class="relative max-w-3xl mx-auto">
@@ -538,7 +541,7 @@ const tipoBadgeColor: Record<Exclude<TipoProyecto, 'todos'>, string> = {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div class="text-center mb-10">
           <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">Aprende</p>
-          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">Tutoriales</h3>
+          <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_proyectos_tutoriales') }}</h3>
           <div class="w-16 h-1 bg-gold mx-auto mb-4"></div>
           <p class="text-gray-500 text-sm max-w-lg mx-auto">
             Guías y videos para sacarle el máximo provecho a nuestros materiales.
