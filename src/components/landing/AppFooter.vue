@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { useNewsletterStore } from '@/stores/newsletter'
 import { useAnalytics } from '@/composables/useAnalytics'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 const store = useNewsletterStore()
 const { trackNewsletterSubscription } = useAnalytics()
@@ -39,7 +42,7 @@ function handleModalSubmit() {
         <!-- Contacto -->
         <div>
           <h3 class="font-heading font-bold text-gold uppercase tracking-wider text-xs mb-3">
-            Contacto
+            {{ configStore.titulo('titulo_footer_contacto') }}
           </h3>
           <ul class="space-y-2">
             <li class="flex items-start gap-2 text-gray-400 text-xs">
@@ -71,7 +74,7 @@ function handleModalSubmit() {
         <!-- Síguenos + Suscribirse -->
         <div>
           <h3 class="font-heading font-bold text-gold uppercase tracking-wider text-xs mb-3">
-            Síguenos
+            {{ configStore.titulo('titulo_footer_siguenos') }}
           </h3>
           <div class="flex space-x-3 mb-4">
             <!-- Facebook -->
@@ -130,7 +133,7 @@ function handleModalSubmit() {
           </svg>
         </button>
 
-        <h3 class="font-heading font-bold text-white text-lg mb-1">Mantente al día</h3>
+        <h3 class="font-heading font-bold text-white text-lg mb-1">{{ configStore.titulo('titulo_footer_newsletter') }}</h3>
         <p class="text-gray-400 text-sm mb-4">Recibe novedades y ofertas en tu correo.</p>
 
         <div v-if="store.success" class="flex items-center gap-2 text-green-400">

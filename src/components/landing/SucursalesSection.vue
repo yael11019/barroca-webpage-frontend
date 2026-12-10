@@ -4,6 +4,9 @@ import { useAlmacenesStore } from '@/stores/almacenes'
 import { useAnalytics } from '@/composables/useAnalytics'
 import { useCitasStore } from '@/stores/citas'
 import api from '@/services/api'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 // ── Sucursales ─────────────────────────────────────────────────────────────
 const store = useAlmacenesStore()
@@ -101,7 +104,7 @@ onMounted(() => {
       <!-- Encabezado -->
       <div class="text-center mb-12">
         <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-3">Encuéntranos</p>
-        <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">Nuestras Sucursales</h2>
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_sucursales') }}</h2>
         <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
         <p class="text-lg text-gray-600 max-w-2xl mx-auto">
           Visítanos en cualquiera de nuestras sucursales o solicita que un asesor te atienda.
@@ -263,7 +266,7 @@ onMounted(() => {
 
           <!-- Agendar visita o llamada -->
           <div class="bg-gray-50 rounded-2xl p-8 shadow-sm border border-gray-100">
-            <h3 class="font-heading text-xl font-bold text-charcoal mb-2">¿Quieres que te contactemos?</h3>
+            <h3 class="font-heading text-xl font-bold text-charcoal mb-2">{{ configStore.titulo('titulo_sucursales_contacto') }}</h3>
             <p class="text-gray-500 text-sm mb-6">Elige cómo prefieres que te atendamos.</p>
 
             <!-- Radio: visita o llamada -->
@@ -363,7 +366,7 @@ onMounted(() => {
 
           <!-- Muestrario -->
           <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-            <h3 class="font-heading text-xl font-bold text-charcoal mb-1">Adquirir Muestrario</h3>
+            <h3 class="font-heading text-xl font-bold text-charcoal mb-1">{{ configStore.titulo('titulo_sucursales_muestrario') }}</h3>
             <p class="text-gray-500 text-sm mb-6">Llena el formulario y nos ponemos en contacto contigo.</p>
 
             <div v-if="!muestrarioEnviado" class="space-y-4">

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { useCitasStore } from '@/stores/citas'
+import { useConfigStore } from '@/stores/config'
+
+const configStore = useConfigStore()
 
 const store = useCitasStore()
 </script>
@@ -9,7 +12,7 @@ const store = useCitasStore()
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <h2 class="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-2">
-          Agenda tu visita o llamada
+          {{ configStore.titulo('titulo_agendar') }}
         </h2>
         <div class="w-16 h-1 bg-gold mx-auto mb-8"></div>
       </div>

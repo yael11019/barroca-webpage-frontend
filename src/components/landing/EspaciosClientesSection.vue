@@ -68,7 +68,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="items.length > 0" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <section v-if="items.length > 0" class="bg-white pt-20 md:pt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <div class="text-center mb-10">
       <p class="font-heading text-gold text-sm font-semibold uppercase tracking-widest mb-2">Proyectos reales</p>
       <h3 class="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-2">{{ titulo }}</h3>
@@ -123,7 +124,8 @@ onBeforeUnmount(() => {
         </div>
       </button>
     </div>
-  </div>
+    </div>
+  </section>
 
   <!-- ── Lightbox ─────────────────────────────────────────────────────── -->
   <Transition name="fade">
