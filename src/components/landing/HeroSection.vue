@@ -5,6 +5,7 @@ import { useAnalytics } from '@/composables/useAnalytics'
 import { useConfigStore } from '@/stores/config'
 import CatalogoDigitalButton from '@/components/landing/CatalogoDigitalButton.vue'
 import GaleriaSection from '@/components/landing/GaleriaSection.vue'
+import EspaciosClientesSection from '@/components/landing/EspaciosClientesSection.vue'
 
 const router = useRouter()
 const { trackCtaClick } = useAnalytics()
@@ -397,6 +398,9 @@ function irACatalogo(filtro?: string) {
         </div>
       </div>
     </section>
+
+    <!-- ── Espacios Barroca: proyectos reales (se oculta si no hay contenido) -->
+    <EspaciosClientesSection />
 
     <!-- ── Galería: procesos, contenido y tutoriales (se oculta si no hay contenido) -->
     <GaleriaSection />
